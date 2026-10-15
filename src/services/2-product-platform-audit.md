@@ -6,7 +6,7 @@ card: Where the funnel leaks, where brands have drifted out of parity, what's fr
 who: For new leadership, stalled growth, slowing delivery, or before a big bet.
 description: Product and platform audits for complex, multi-brand digital platforms. Two to four weeks, ending in a ranked list of what to fix first and what each problem costs the business.
 lede: Two to four weeks inside your product, data and delivery. It ends in a short, ranked list of what to fix first and what each problem is costing you, not a report that sits in a drawer.
-related: what-a-product-audit-should-tell-you, one-platform-many-brands, busy-is-not-moving-the-numbers
+related: what-a-product-audit-should-tell-you, technical-debt-explained-in-money, one-platform-many-brands
 ---
 ## When it makes sense
 

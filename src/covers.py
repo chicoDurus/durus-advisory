@@ -344,7 +344,24 @@ def brands():
     return svg(b, INK)
 
 
-COVERS = dict(question=question, chaos=chaos,
+# 14 - Technical debt: same capacity each quarter, an ochre "interest" share
+#      compounding upward and squeezing out the feature work above it
+def debt():
+    b = grid(100, FG, 0.04)
+    n, x0, colw, gapw = 10, 170, 92, 38
+    base, top = 840, 200
+    for i in range(n):
+        x = x0 + i * (colw + gapw)
+        interest = (base - top) * min(.86, .07 * 1.31 ** i)
+        b += f'<rect x="{x}" y="{top}" width="{colw}" height="{f(base - top - interest)}" fill="{FG}" fill-opacity="{f(.82 - i*.05)}"/>'
+        b += f'<rect x="{x}" y="{f(base - interest)}" width="{colw}" height="{f(interest)}" fill="{OC}"/>'
+    pts = " ".join(f"{f(x0 + i*(colw+gapw) + colw/2)},{f(base - (base-top)*min(.86, .07*1.31**i))}" for i in range(n))
+    b += f'<polyline points="{pts}" fill="none" stroke="{OCL}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'
+    b += f'<line x1="140" y1="{base+30}" x2="1460" y2="{base+30}" stroke="{FG}" stroke-opacity=".25" stroke-width="2"/>'
+    return svg(b, INK)
+
+
+COVERS = dict(question=question, chaos=chaos, debt=debt,
               calendar=calendar, documents=documents, launch=launch, busy=busy,
               roadmap=roadmap, fracture=fracture, gap=gap,
               orgchart=orgchart, brands=brands)
